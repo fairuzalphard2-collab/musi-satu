@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PERSONALITY & AURA SCANNER ✨</title>
+    <style>
+        :root {
+            --glow-color: #00f2fe;
+            --bg-color: #0a0f1d;
+        }
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            background: var(--bg-color);
+            color: #f0f6fc;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow: hidden; position: relative;
+            transition: background 0.3s ease;
+        }
+
+        /* Background Nebula Plasma Code */
+        body::before {
+            content: ''; position: absolute; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(0,242,254,0.05) 0%, transparent 60%), radial-gradient(circle, rgba(7facfe,0.05) 0%, transparent 60%);
+            animation: rotateBg 20s infinite linear; z-index: 1;
+        }
+        @keyframes rotateBg {
+            0% { transform: translate(-25%, -25%) rotate(0deg); }
+            100% { transform: translate(-25%, -25%) rotate(360deg); }
+        }
+
+        .container { width: 92%; max-width: 430px; z-index: 10; }
+
+        /* Card Mewah dengan Efek Kaca (Glassmorphism) */
+        .premium-card {
+            background: rgba(13, 20, 38, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            padding: 35px 25px; border-radius: 24px; position: relative;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .header-status {
+            text-align: center; font-size: 0.75rem; font-weight: bold;
+            letter-spacing: 3px; color: var(--glow-color); margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Scanner Bulat Hologram */
+        .scanner-circle {
+            width: 120px; height: 120px; margin: 30px auto;
+            border-radius: 50%; border: 2px solid var(--glow-color);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 50px; cursor: pointer; background: rgba(0, 242, 254, 0.03);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.1);
+            position: relative; transition: all 0.3s ease;
+        }
+        .scanner-circle::after {
+            content: ''; position: absolute; width: 100%; height: 100%;
+            border-radius: 50%; border: 2px dashed var(--glow-color);
+            animation: spinOno 8s infinite linear;
+        }
+        @keyframes spinOno { 100% { transform: rotate(360deg); } }
+
+        /* Menu Target List */
+        .menu-grid { display: flex; flex-direction: column; gap: 14px; }
+        .menu-item {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+            padding: 18px; border-radius: 14px; color: #fff; font-weight: 600;
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.25s ease;
+        }
+        .menu-item:hover {
+            border-color: var(--glow-color); background: rgba(0, 242, 254, 0.05);
+            transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,242,254,0.1);
+        }
+
+        /* Tampilan Investigasi */
+        #investigation-view { display: none; text-align: center; }
+        .radar-avatar {
+            width: 90px; height: 90px; border: 2px solid #ff3333; margin: 0 auto 15px auto;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 45px;
+            background: rgba(255, 51, 51, 0.05); box-shadow: 0 0 20px rgba(255, 51, 51, 0.2);
+        }
+
+        .terminal-text {
+            font-size: 1.2rem; line-height: 1.6; text-align: left;
+            background: rgba(0,0,0,0.4); padding: 20px; border-radius: 14px;
+            margin: 20px 0; border-left: 4px solid #ff3333; min-height: 80px;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #ff3333, #990000); color: #fff;
+            border: none; padding: 15px 24px; font-size: 1rem; font-weight: bold;
+            border-radius: 12px; cursor: pointer; width: 100%; transition: transform 0.2s;
+            box-shadow: 0 5px 20px rgba(255, 51, 51, 0.3);
+        }
+        .action-btn:hover { transform: scale(1.02); }
+
+        /* Hujan Aset Komedi */
+        .falling-emoji {
+            position: absolute; pointer-events: none; z-index: 100;
+            font-size: 40px; animation: plunge 1.4s forwards linear;
+        }
+        @keyframes plunge {
+            0% { transform: translateY(-60px) scale(0.6); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(105vh) scale(1.2) rotate(360deg); }
+        }
+
+        /* Mode Glitch Eror Parah */
+        .glitch-active { animation: glitchFlash 0.15s infinite alternate; }
+        @keyframes glitchFlash {
+            0% { background: #1a0000; }
+            100% { background: #050508; }
+        }
+        .shake-active { animation: hardShake 0.1s infinite; }
+        @keyframes hardShake {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            50% { transform: translate(-1px, -2px) rotate(-1deg); }
+            100% { transform: translate(1px, 2px) rotate(1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="premium-card" id="app-card">
+            <div class="header-status" id="sys-label">AI AURA PROTOCOL v4.0</div>
+
+            <!-- STEP 1: Kamuflase Awal Pemindai Aura -->
+            <div id="scanner-view">
+                <h3 style="text-align:center; margin: 0 0 10px 0; font-weight: 600;">Analisis Frekuensi Aura</h3>
+                <p style="text-align:center; font-size:0.85rem; color:#8b949e; margin-bottom: 25px;">Letakkan ibu jari Anda pada panel hologram di bawah untuk memulai kalibrasi spiritual berbasis kecerdasan buatan.</p>
+                <div class="scanner-circle" id="panel-scan" onmousedown="startAuraScan()" onmouseup="stopAuraScan()" onclick="initAudio()" ontouchstart="startAuraScan()" ontouchend="stopAuraScan()">🔮</div>
+                <p id="scan-log" style="text-align:center; font-size:0.85rem; color:var(--glow-color); font-weight: bold;">STANDBY BY AI</p>
+            </div>
+
+            <!-- STEP 2: Daftar Pilihan Target Rahasia -->
+            <div id="list-view" style="display: none;">
+                <h3 style="margin-bottom:20px; text-align: center;">Pilih Vektor Pengguna:</h3>
+                <div class="menu-grid">
+                    <div class="menu-item" onclick="launchCase('Radit')"><span>👤 RADIT DATA</span> <span style="color:#ff3333;">CRITICAL</span></div>
+                    <div class="menu-item" onclick="launchCase('Tegar')"><span>👤 TEGAR DATA</span> <span style="color:#e3b341;">WARNING</span></div>
+                    <div class="menu-item" onclick="launchCase('Tania')"><span>👤 TANIA DATA</span> <span style="color:#00f2fe;">MONITOR</span></div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Ruang Bongkar Rahasia & Sirene -->
+            <div id="investigation-view">
+                <div class="radar-avatar" id="avatar-icon">👤</div>
+                <h3 id="case-header" style="color:#ff3333; letter-spacing: 1px;">SYSTEM BREACHED</h3>
+                <div class="terminal-text" id="type-box"></div>
+                <button class="action-btn" id="prank-action-btn" onclick="triggerSuperPrank()"></button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const prankDB = {
+            'Radit': { teks: 'malah kau dk bayar hutang ah 🤬', emoji: '💸', icon: '☠️', btn: 'Sita Sisa Saldo Rekening Target' },
+            'Tegar': { teks: 'rokok kau masih di aku yg pas di sekolah 🤭', emoji: '💨', icon: '🚬', btn: 'Kuras Filter Knalpot Paru' },
+            'Tania': { teks: 'lebay nian samo dimsum mentai apolah 🤮', emoji: '🤮', icon: '🥡', btn: 'Karantina Sel Otak Lebay' }
+        };
+
+        let scanTimer, activeTarget = '', loopEmoji, audioCtx, scanOsc, scanGain;
+
+        function initAudio() {
+            if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        // 🔊 Audio FX 1: Efek Pemindaian Spiritual (Suara Gelombang Otak AI)
+        function startAuraScan() {
+            initAudio();
+            const log = document.getElementById('scan-log');
+            log.innerText = "MENGHITUNG FREKUENSI GEOMETRIS...";
+            log.style.color = "#e3b341";
+
+            scanOsc = audioCtx.createOscillator();
+            scanGain = audioCtx.createGain();
+            scanOsc.type = 'triangle';
+            scanOsc.frequency.setValueAtTime(200, audioCtx.currentTime);
+            scanOsc.frequency.exponentialRampToValueAtTime(950, audioCtx.currentTime + 1.6);
+            scanGain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+            scanOsc.connect(scanGain);
+            scanGain.connect(audioCtx.destination);
+            scanOsc.start();
+
+            scanTimer = setTimeout(() => {
+                stopAuraScan();
+                playTone(520, 0.2); // Beep Sukses
+                
+                // Efek Eror Transisi Palsu (Situs Berubah Ganas)
+                document.getElementById('app-card').classList.add('shake-active');
+                log.innerText = "ERROR! SYSTEM OVERRIDE BY INTEL";
+                log.style.color = "#ff3333";
+                
+                setTimeout(() => {
+                    document.getElementById('app-card').classList.remove('shake-active');
+                    document.getElementById('scanner-view').style.display = 'none';
+                    document.getElementById('list-view').style.display = 'block';
+                    document.documentElement.style.setProperty('--glow-color', '#ff3333');
+                    document.getElementById('sys-label').innerText = "🔴 INTEL SATELLITE INTERCEPT";
+                    document.getElementById('sys-label').style.color = "#ff3333";
+                }, 800);
+
+            }, 1600);
+        }
+
+        function stopAuraScan() {
+            clearTimeout(scanTimer);
+            if(scanOsc) { try { scanOsc.stop(); } catch(e){} }
+            const log = document.getElementById('scan-log');
+            if(log.innerText !== "ERROR! SYSTEM OVERRIDE BY INTEL") {
+                log.innerText = "SINYAL PUTUS! TAHAN HINGGA 100%";
+                log.style.color = "#ff3333";
+            }
+        }
+
+        function playTone(freq, duration) {
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.frequency.value = freq;
+            gain.gain.value = 0.06;
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        // 🔊 Audio FX 2: Efek Suara Ketikan Cyber Real-Time
+        function launchCase(nama) {
+            activeTarget = nama;
+            const targetData = prankDB[nama];
+            
+            document.getElementById('list-view').style.display = 'none';
+            document.getElementById('investigation-view').style.display = 'block';
+            document.getElementById('case-header').innerText = `⚠️ INTERROGATION: ${nama.toUpperCase()}`;
+            document.getElementById('avatar-icon').innerText = targetData.icon;
+            document.getElementById('prank-action-btn').innerText = targetData.btn;
+
+            const box = document.getElementById('type-box');
+            box.innerText = '';
+            let cursor = 0;
+            let fullText = `Menembus enkripsi keamanan perangkat... Sukses. Pesan sadapan satelit terakhir mendeteksi pelanggaran moral: "${targetData.teks}"`;
+            
+            function typingEffect() {
+                if (cursor < fullText.length) {
+                    box.innerHTML += fullText.charAt(cursor);
+                    cursor++;
+                    if(cursor % 2 === 0) playTone(1400, 0.01); // Suara ketikan tak-tik garing
+                    setTimeout(typingEffect, 25);
+                }
+            }
+            typingEffect();
+        }
+
+        // Prank Penghancuran Akhir + 🔊 Audio FX 3: Sirene Alarm Melengking + Guncang Total
+        function triggerSuperPrank() {
+            document.body.classList.add('glitch-active');
+            document.getElementById('app-card').classList.add('shake-active');
+            document.getElementById('sys-label').innerText = "⚠️ MAXIMUM EMERGENCY";
+
+            if (activeTarget === 'Radit') {
+                document.getElementById('type-box').innerHTML = "<strong>🏴‍☠️ TRANSAKSI QRIS GAGAL TOTAL! Dompet digital kosong melompong. Bayar hutang tu, dit! Jangan pura-pura mati! 💸❌</strong>";
+                document.getElementById('avatar-icon').innerText = "🏴‍☠️";
+                hujanObjek('💸');
+            } 
+            else if (activeTarget === 'Tegar') {
+                document.getElementById('type-box').innerHTML = "<strong>💨 INDIKATOR PARU-PARU JEBOL: Level racun tar di dada mirip asap fogging kelurahan. Kurangi dulu sebat di kantin tu! 🤭💨</strong>";
+                hujanObjek('💨');
+            } 
+            else if (activeTarget === 'Tania') {
+                document.getElementById('type-box').innerHTML = "<strong>🤮 SISTEM OVERLOAD: Tingkat kekerenan dimsum mentai melampaui batas ambang nalar manusia normal. Lebay nian! 🥢</strong>";
+                document.getElementById('avatar-icon').innerText = "🤮";
+                hujanObjek('🤮');
+            }
+
+            // Suara Sirene Polisi Paling Bising & Menggelegar (Dihasilkan Browser Langsung)
+            setInterval(() => {
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                let now = audioCtx.currentTime;
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.linearRampToValueAtTime(900, now + 0.18);
+                gain.gain.setValueAtTime(0.06, now);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(now + 0.18);
+            }, 220);
+        }
+
+        function hujanObjek(emoji) {
+            clearInterval(loopEmoji);
+            loopEmoji = setInterval(() => {
+                const el = document.createElement('div');
+                el.className = 'falling-emoji';
+                el.innerText = emoji;
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.top = '-60px';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1400);
+            }, 60);
+        }
+    </script>
+</body>
+</html>
